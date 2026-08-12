@@ -8,13 +8,13 @@ states rather than as deterministic extrapolations.
 
 Paper: https://doi.org/10.1145/3807503.3819451
 
-Phuong Cam Thai\*, Mario Hidalgo Soria\* and Jacob Ede Levine\* contributed
+Phuong Cam Thai\*, Mario Hidalgo-Soria\* and Jacob Ede Levine\* contributed
 equally, and their order is random. Yun Lyna Luo (luoy@westernu.edu) and Sai
 Chandra Kosaraju (skosaraju@cpp.edu) are the corresponding authors.
 
 ```
 @inproceedings{thai2026var,
-  author    = {Thai, Phuong Cam and Hidalgo Soria, Mario and Levine, Jacob Ede
+  author    = {Thai, Phuong Cam and Hidalgo-Soria, Mario and Levine, Jacob Ede
                and Wen, Chen Yun and Luo, Yun Lyna and Kosaraju, Sai Chandra},
   title     = {Variational Generative Modeling for Forecasting Protein
                Diffusion from Molecular Dynamics},
