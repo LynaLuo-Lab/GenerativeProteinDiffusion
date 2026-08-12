@@ -1,0 +1,14 @@
+# Core: VAR family, CNN and GAT baselines, evaluation metrics.
+torch>=2.1
+pytorch-lightning>=2.1
+numpy>=1.24
+pandas>=2.0
+matplotlib>=3.7
+
+# Test suite.
+pytest>=7.0
+
+# Score Dynamics baseline only (baselines/score_dynamics). Not needed for the
+# VAR family, the CNN/GAT baselines or Graphormer-3D.
+#   pip install torch-geometric
+#   pip install git+https://github.com/LLNL/graphite.git

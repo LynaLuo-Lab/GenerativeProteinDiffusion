@@ -1,0 +1,14 @@
+# Run artifacts
+checkpoints/
+outputs/
+lightning_logs/
+logs/
+
+# Generated baseline inputs (regenerate with baselines/prepare_data.py)
+baselines/data/*.npz
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
