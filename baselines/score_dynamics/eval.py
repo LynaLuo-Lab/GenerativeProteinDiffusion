@@ -4,8 +4,8 @@ Mirrors eval.py output (rollout_pred_gt.npz, ar_predictions.csv,
 ar_groundtruth.csv, ar_frame_indices.csv with columns p{i}_{x,y}) so the
 two models can be compared by the same downstream metric.
 
-Score-dynamics is Markovian — only the most recent frame matters at rollout time —
-so PAST_LEN is just a starting offset into the GT, not a context window.
+Score-dynamics is Markovian: only the most recent frame matters at rollout
+time, so PAST_LEN is just a starting offset into the GT, not a context window.
 """
 from __future__ import annotations
 

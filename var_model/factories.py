@@ -86,7 +86,7 @@ def _encoder_cfg(cfg, type="cnn_lstm", **extra):
 
 
 def _gat_encoder_cfg(cfg, **extra):
-    """Encoder cfg for the GAT baseline. No raster keys — there is no grid."""
+    """Encoder cfg for the GAT baseline. No raster keys, there is no grid."""
     return dict(
         type="gat_lstm",
         num_proteins=cfg["num_proteins"],
@@ -206,7 +206,7 @@ def build_var_dls(logvar_min=-10.0, logvar_max=4.0, **overrides):
 @register_model("v2_cnn_gmm")
 def build_var_gmm(num_components: int = 7, gumbel_tau: float = 1.0,
                   eval_hard: bool = False, **overrides):
-    """VAR-GMM. `var` encoder + decoder, K-component **full-covariance** mixture latent.
+    """VAR-GMM. `var` encoder and decoder, K-component full-covariance mixture latent.
 
     Otherwise identical to `var`, so the standard training schedule applies
     unchanged.

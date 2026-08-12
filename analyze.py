@@ -1,10 +1,10 @@
 """Score a rollout against the transport metrics reported in the paper.
 
 Reads an NPZ of positions and reports, per array, the anomalous exponent,
-the Van Hove variance and the non-Gaussian parameter at each requested lag —
-the columns of Table 1. Model-agnostic on purpose: the VAR family, Graphormer
-and Score Dynamics all write `(T, N, 2)` position arrays, and comparing them
-is only meaningful if one procedure scores all of them.
+the Van Hove variance and the non-Gaussian parameter at each requested lag,
+which are the columns of Table 1. Model-agnostic on purpose: the VAR family,
+Graphormer and Score Dynamics all write `(T, N, 2)` position arrays, and
+comparing them is only meaningful if one procedure scores all of them.
 
     python analyze.py --npz outputs/rollout_pred_gt.npz
     python analyze.py --npz baselines/graphormer3d/outputs/seed0/rollout.npz --keys pred

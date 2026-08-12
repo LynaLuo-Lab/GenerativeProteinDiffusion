@@ -230,7 +230,7 @@ class ProteinTrajectoryVAE(pl.LightningModule):
 
     
     def pbc_distance(self, x):
-        """Correct distances under PBC — minimum image convention."""
+        """Correct distances under PBC, minimum image convention."""
         box_size = (self.box_max - self.box_min).to(x.device)
         diff = x[:, :, :, None, :] - x[:, :, None, :, :]
         diff = diff - box_size * torch.round(diff / box_size)
@@ -309,7 +309,7 @@ class ProteinTrajectoryVAE(pl.LightningModule):
             if use_gt:
                 inp = self.apply_pbc(y_gt[:, t:t+1]).reshape(B, 1, -1)
             else:
-                inp = next_flat   # ← wrapped state feeds into next step for stability
+                inp = next_flat   # wrapped state feeds into next step for stability
 
         return torch.cat(outs, dim=1)
 

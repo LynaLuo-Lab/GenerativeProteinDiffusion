@@ -54,13 +54,13 @@ def delta_gaussian_kl(x_last, y_pred, box_min, box_max,
     """KL(N(μ_pred, σ_pred²) || N(target_mean, target_std²)) per axis, averaged.
 
     The empirical mean and variance are estimated over the predicted-delta
-    population — flattened across (batch, future_len, particles), per axis.
+    population, flattened across (batch, future_len, particles), per axis.
     Penalizes the model for producing deltas whose first two moments
     deviate from the target Gaussian (σ_target = std of GT deltas in
     whatever coordinate system the inputs are in). Catches "predict tiny
     constant velocity" pathologies that pointwise losses miss.
 
-    Closed form: KL = log(σ₀/σ) + (σ² + (μ − μ₀)²) / (2σ₀²) − 1/2
+    Closed form: KL = log(s0/s) + (s^2 + (mu - mu0)^2) / (2 s0^2) - 1/2
     """
     import torch as _t
     prev_pred = _t.cat([x_last, y_pred[:, :-1]], dim=1)

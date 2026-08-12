@@ -2,8 +2,8 @@
 
 A metric that runs without error but is off by a factor is worse than one that
 crashes, and nothing in a rollout tells you which you have. So each test here
-feeds in a process with an analytic answer — free Brownian motion, ballistic
-drift, a heavy-tailed walk — and checks the number that comes back.
+feeds in a process with an analytic answer (free Brownian motion, ballistic
+drift, a heavy-tailed walk) and checks the number that comes back.
 """
 import numpy as np
 import pytest

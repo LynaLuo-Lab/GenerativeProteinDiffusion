@@ -1,11 +1,11 @@
 """Transport metrics for predicted and ground-truth trajectories.
 
 Pure NumPy, no torch and no model imports, so the VAR family and the two
-external baselines can all be scored by the same code path — the comparison
+external baselines can all be scored by the same code path. The comparison
 in the paper is only meaningful if the procedure is identical across models.
 
 Every function takes positions shaped `(T, N, D)`: T frames, N proteins,
-D = 2 spatial dimensions. Coordinates must be **unwrapped** first; a
+D = 2 spatial dimensions. Coordinates must be unwrapped first; a
 trajectory that has been wrapped into the periodic box registers a
 box-length jump as a real displacement and inflates every metric here.
 Use `unwrap` for that.
@@ -146,7 +146,7 @@ def fit_gaussian_sigma2(r, gs, min_density=None):
 
     This is deliberately not the moment estimate. The two agree while the
     displacements are Gaussian and separate once they are not, which is the
-    effect being measured — a distribution with suppressed tails fits a wider
+    effect being measured: a distribution with suppressed tails fits a wider
     Gaussian than its own variance.
     """
     r = np.asarray(r, dtype=np.float64)

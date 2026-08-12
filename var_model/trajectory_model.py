@@ -2,7 +2,7 @@
 
 The encoder, latent head, and decoder are constructed from config dicts
 (`{"type": "<registered_name>", **kwargs}`) at __init__ time so the model
-can be reloaded from a checkpoint without external factory calls — the
+can be reloaded from a checkpoint without external factory calls, so the
 component cfgs live in `self.hparams`.
 
 Submodule registration order is fixed (encoder -> latent_head -> decoder)
@@ -184,7 +184,7 @@ class TrajectoryModel(pl.LightningModule):
         lgauss = L.delta_gaussian_kl(x_last, y_pred, self.box_min, self.box_max,
                                      target_std=self.target_delta_std)
 
-        # Steric repulsion and velocity continuity are skipped at zero weight —
+        # Steric repulsion and velocity continuity are skipped at zero weight,
         # both are pure overhead then, and the SDE variant sets both to zero.
         lrep = (
             L.repulse_loss(y_pred, self.distance, self.box_min, self.box_max)

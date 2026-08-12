@@ -49,7 +49,7 @@ class GaussianVAEHead(nn.Module):
 
 
 class GMMLatentHead(nn.Module):
-    """Gaussian-mixture posterior with K **full-covariance** components.
+    """Gaussian-mixture posterior with K full-covariance components.
 
     Each component's covariance is parameterized via a Cholesky factor
     L_k (lower-triangular with positive diagonal), so Sigma_k = L_k L_k^T.

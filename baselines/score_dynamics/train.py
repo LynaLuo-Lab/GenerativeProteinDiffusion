@@ -4,7 +4,7 @@ Usage:
     python ../prepare_data.py    # writes ../data/piezo_centroids_xy.npz (run once)
     python train.py              # trains for `--max-epochs` epochs
 
-The default `--scale` of 0 means "auto" — the script reads disp_std from the NPZ
+The default `--scale` of 0 means "auto": the script reads disp_std from the NPZ
 and sets scale = 1/disp_std so one-step displacements have unit variance, which
 is the regime the VP forward process expects.
 

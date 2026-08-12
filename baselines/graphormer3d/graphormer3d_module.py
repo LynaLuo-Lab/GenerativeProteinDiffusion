@@ -178,7 +178,7 @@ class Graphormer3D(nn.Module):
         pos:   (B, N, 3) float.
 
     Output:
-        delta_pos: (B, N, 3) — predicted per-node displacement (z-scored if loss z-scores).
+        delta_pos: (B, N, 3), predicted per-node displacement (z-scored if loss z-scores).
     """
 
     def __init__(

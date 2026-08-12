@@ -41,14 +41,14 @@ differ in one component each:
 | `var_gmm`      | VAR-GMM     | Latent is a K-component full-covariance Gaussian mixture (K = 7)    |
 | `var_sde`      | VAR-SDE     | Mixture latent, non-recurrent MLP decoder, latent redrawn each step  |
 
-Two ablations and two published models are included for comparison:
+Four comparison models are included:
 
-| `--model-type`         | Role                                                          |
-|------------------------|---------------------------------------------------------------|
-| `model_cnn_ar.py`      | CNN baseline, the frozen reference implementation             |
-| `gat`                  | GAT baseline: graph attention replaces the CNN raster, xy only |
-| `baselines/graphormer3d`  | Graphormer-3D, ported from the official repository         |
-| `baselines/score_dynamics` | Score Dynamics, vendored from LLNL graphite               |
+| Where                      | Role                                                           |
+|----------------------------|----------------------------------------------------------------|
+| `model_cnn_ar.py`          | CNN baseline, the frozen reference implementation              |
+| `--model-type gat`         | GAT baseline, graph attention replaces the CNN raster, xy only |
+| `baselines/graphormer3d`   | Graphormer-3D, ported from the official repository             |
+| `baselines/score_dynamics` | Score Dynamics, vendored from LLNL graphite                    |
 
 ## Installation
 
@@ -119,13 +119,17 @@ then train and score:
 
 ```bash
 python baselines/prepare_data.py
-cd baselines/graphormer3d && python train.py --seed 0 --out-dir outputs/seed0
-python analyze.py --npz baselines/graphormer3d/outputs/seed0/rollout.npz
+
+cd baselines/graphormer3d
+python train.py --seed 0 --out-dir outputs/seed0
+python eval.py --ckpt outputs/seed0/best.ckpt --out-dir outputs/seed0
+cd ../..
+
+python analyze.py --npz baselines/graphormer3d/outputs/seed0/rollout_pred_gt.npz
 ```
 
-`baselines/slurm/train_array.slurm` runs both baselines across three seeds as a
-job array. `cluster.sh` runs one VAR model end to end; both contain
-site-specific module and conda lines that need editing.
+Both baselines write `pred` and `gt` as the same `(T, N, 2)` xy arrays the VAR
+family writes, so `analyze.py` scores them without special-casing.
 
 ## Repository layout
 

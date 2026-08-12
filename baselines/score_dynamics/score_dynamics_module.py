@@ -3,12 +3,12 @@
 Adapted from graphite-main/notebooks/score-dynamics/lit/{modules,datamodules}.
 Differences from upstream:
   - reads NPZ (no h5py dep)
-  - fully connected graph built by hand (no torch-cluster dep — radius_graph
+  - fully connected graph built by hand (no torch-cluster dep; radius_graph
     requires that extension which is a pain to install)
   - no random SO(3) augmentation (we are 2D xy padded to z=0; uniform 3D rotation
     would mix the dummy z dim into x,y and corrupt the signal)
   - pin_memory=False (project policy: pin_memory + persistent_workers + reload_dataloaders breaks)
-  - temporal 90/10 train/val split, not random — adjacent frames are highly correlated
+  - temporal 90/10 train/val split, not random, since adjacent frames are highly correlated
 
 Architecture is unchanged: ScoreDynamicsEncoder(species,bonds,disp,t) ->
 MeshGraphNets Processor -> MGN Decoder -> per-atom 3-vector noise prediction.

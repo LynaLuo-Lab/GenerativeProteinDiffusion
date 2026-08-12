@@ -428,7 +428,7 @@ def main():
     trainer.fit(model, train_ld, val_ld)
 
     # ---- Post-hoc α-best checkpoint selection ----
-    print("\n[α-select] computing rollout diffusion exponent for each saved ckpt …")
+    print("\n[α-select] computing rollout diffusion exponent for each saved ckpt ...")
     best = _select_best_alpha_ckpt(
         ckpt_dir=ckpt_dir,
         model_type=args.model_type,

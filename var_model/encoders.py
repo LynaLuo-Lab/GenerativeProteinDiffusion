@@ -7,7 +7,7 @@ The orchestrator passes box buffers explicitly so encoders are pure modules
 (no shared state with the Lightning module beyond what's passed in).
 
 Encoders may apply training-only data augmentation (e.g. thermal noise)
-internally — that mirrors the legacy v1 behavior.
+internally; that mirrors the legacy v1 behavior.
 """
 import torch
 import torch.nn as nn
@@ -46,7 +46,7 @@ class CNNLSTMEncoder(nn.Module):
     """Per-frame CNN -> LSTM over time -> last hidden state.
 
     Mirrors v1 ProteinTrajectoryVAE.encode() up to (but not including) the
-    mu/logvar projection — that lives in the latent head.
+    mu/logvar projection, which lives in the latent head.
 
     Submodule construction order (frame_encoder -> lstm) is preserved so
     legacy v1 weights initialize from the same RNG state under the same seed.
@@ -101,7 +101,7 @@ class DenseGATLayer(nn.Module):
     """Multi-head graph attention over a complete graph, with edge features.
 
     The protein set is small and always fully connected, so attention is a
-    dense (N, N) tensor and no neighbour-list extension is needed — the same
+    dense (N, N) tensor and no neighbour-list extension is needed, the same
     reason the Graphormer port here builds its graph by hand.
 
     Edge features enter twice, as in the usual attention-with-edges
@@ -236,7 +236,7 @@ class MultiRateCNNLSTMEncoder(nn.Module):
     the window length and latent width are both unchanged.
 
     Subsampling is anchored at the end of the window, so the most recent frame
-    is included at every rate — it is the frame the decoder is seeded from.
+    is included at every rate; it is the frame the decoder is seeded from.
     The CNN is shared across rates; only the recurrence is duplicated.
     """
     out_dim_attr = "out_dim"

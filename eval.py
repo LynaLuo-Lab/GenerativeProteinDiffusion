@@ -4,7 +4,7 @@
 Loads the checkpoint via the registered model factory (so encoder / latent /
 decoder identities round-trip via hparams). For legacy `ProteinTrajectoryVAE`
 checkpoints, the state-dict keys are remapped onto the new orchestrator
-layout — same numerics, same outputs.
+layout, with the same numerics and the same outputs.
 """
 import argparse
 import os
@@ -40,7 +40,7 @@ def rollout(model, gt, seq_len=10, pred_frames=20000, horizon=1):
     advanced by those predicted frames and the encoder runs again. For
     `var_sde` the latent is redrawn at each step inside a chunk while the
     mixture stays frozen, so `horizon` sets how often the posterior is
-    refreshed — decoupling the evaluation horizon from the training one.
+    refreshed, decoupling the evaluation horizon from the training one.
     """
     device = next(model.parameters()).device
     model.future_len = int(horizon)
@@ -94,7 +94,7 @@ def load_model(ckpt_path: str, model_type: str, device):
         remapped = remap_legacy_state_dict(state_dict)
         missing, unexpected = model.load_state_dict(remapped, strict=False)
         if missing or unexpected:
-            print(f"[eval] legacy load — missing={list(missing)} unexpected={list(unexpected)}")
+            print(f"[eval] legacy load missing={list(missing)} unexpected={list(unexpected)}")
         return model
 
     # Native TrajectoryModel checkpoint.

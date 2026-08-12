@@ -41,7 +41,7 @@ class ProteinTrajectoryDataset(Dataset):
         self.num_proteins = int(num_proteins)
 
         df = pd.read_csv(path, sep=r"\s+", header=None, engine="python")
-        df = df.iloc[4762 - 1 : 11103].reset_index(drop=True) # keep frames 4762–11103 = 6342 frames
+        df = df.iloc[4762 - 1 : 11103].reset_index(drop=True) # keep frames 4762-11103 = 6342 frames
 
         expected_cols = 1 + self.num_proteins * block_stride
         if df.shape[1] < expected_cols:

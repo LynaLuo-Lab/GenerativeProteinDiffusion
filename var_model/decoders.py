@@ -33,7 +33,7 @@ class GRUARDecoder(nn.Module):
 
     For modes other than "last_ctx", the residual integration is still
     `next_xy = pbc(last_xy + delta)`, so positional information is kept
-    in the rollout chain — just not fed into the GRU as input.
+    in the rollout chain, just not fed into the GRU as input.
 
     Construction order for "last_ctx": z_to_h, gru_dec, out_delta (v1
     parity). The optional `z_to_input` projection is appended last and
@@ -249,7 +249,7 @@ class MLPDecoder(nn.Module):
     """MLP decoder: z -> Δ. Position only enters via residual integration.
 
     `delta = MLP(z)`; `next_xy = pbc(last_xy + clamp(delta, ±delta_clip))`.
-    No recurrence, no GRU hidden state — much less expressivity than
+    No recurrence, no GRU hidden state, much less expressivity than
     GRUARDecoder, which is the point: it forces the encoder/latent stack
     to actually carry trajectory information.
 
