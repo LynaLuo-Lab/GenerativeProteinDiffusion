@@ -85,9 +85,14 @@ Train, roll out, and score:
 
 ```bash
 python train.py --model-type var --max-epochs 1000
-python eval.py  --model-type var --ckpt outputs/best.ckpt --pred-frames 20000
+python eval.py  --model-type var --ckpt outputs/var/best.ckpt --pred-frames 20000
 python analyze.py --npz outputs/rollout_pred_gt.npz
 ```
+
+Training runs in z-normalized coordinates by default, so `eval.py` needs the
+same `--normalize` setting the checkpoint was trained with. It rolls out in
+that space and converts back to Angstrom before saving, so predictions and
+ground truth are always scored on the same scale.
 
 `analyze.py` prints the anomalous exponent, the Van Hove variance and the
 non-Gaussian parameter at each lag, for every position array in the file:
@@ -95,8 +100,10 @@ non-Gaussian parameter at each lag, for every position array in the file:
 ```
 array       frames             alpha         s2@100      s2@500     s2@1000     s2@2000
 ------------------------------------------------------------------------------------------
-gt            6342     1.107 +/-0.010      4319.28    18600.68    33861.64    67983.89
+gt            6342     1.107 +/-0.010      4024.33    19854.32    39491.29    99294.92
 ```
+
+Variances are in Angstrom^2; divide by 100 for the nm^2 of Table 1.
 
 VAR-SDE is trained on longer rollouts and evaluated by chunked rollout, where
 the encoder is re-applied every `--future-len` frames while the latent is
